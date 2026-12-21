@@ -1,10 +1,13 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"time"
 )
+
+var ErrorNotFound = errors.New("Task not found")
 
 type Task struct {
 	ID      int       `json:"id"`
@@ -31,7 +34,6 @@ func (l *List) Add(title string) Task {
 }
 
 func (l *List) Complete(id int) error {
-	// TODO: find the task, mark it done, return an error if not found
 
 	for i := range l.Tasks {
 		if l.Tasks[i].ID == id {
@@ -41,11 +43,10 @@ func (l *List) Complete(id int) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("Task id %d is not found", id)
+	return fmt.Errorf("Task id %d: %w", id, ErrorNotFound)
 }
 
 func (l *List) Remove(id int) error {
-	//TODO: Find the task, remove it, return error if not found
 
 	for i := range l.Tasks {
 		if l.Tasks[i].ID == id {
@@ -54,5 +55,5 @@ func (l *List) Remove(id int) error {
 			return nil
 		}
 	}
-	return fmt.Errorf("Task id %d is not found", id)
+	return fmt.Errorf("Task id %d: %w", id, ErrorNotFound)
 }
